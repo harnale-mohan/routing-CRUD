@@ -1,0 +1,10 @@
+.list-group-item {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.list-group-item:hover {
+  background-color: black ;  
+  transform: scale(1.1);      
+  box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+}

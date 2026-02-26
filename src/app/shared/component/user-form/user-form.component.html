@@ -1,0 +1,127 @@
+<!-- <div class="row"> -->
+<div class="col-md-6 offset-md-3">
+    <div class="mat-card">
+        <div class="mat-card-content m-4">
+            <h4 class="text-center ">{{isInEditMode ? 'Update User' : 'Add User'}}</h4>
+            <form [formGroup]="userForm"
+            (ngSubmit)="onSubmit()">
+                <div class="form-group">
+                    <label for="userName">User Name</label>
+                    <input formControlName="userName" type="text" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="userRole">User Role</label>
+                    <select formControlName="userRole" class="form-control">
+                        <option value="Candidate">Candidate</option>
+                        <option value="Admin">Admin</option>
+                        <option value="HR">HR</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="profileDescription">Profile Description</label>
+                    <textarea formControlName="profileDescription" type="text" class="form-control"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="profileImage">Profile Image</label>
+                    <input formControlName="profileImage" type="text" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label for="experienceYears">Experience Years</label>
+                    <select formControlName="experienceYears" type="text" class="form-control" id="experienceYears">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="isActive">IsActive Status</label>
+                    <select formControlName="isActive" type="text" class="form-control" id="isActive">
+                        <option [ngValue]="true">Yes</option>
+                        <option [ngValue]="false">No</option>
+                    </select>
+                </div>
+
+                <div class="row" formGroupName="address">
+                    <div class="col-md-6" formGroupName="current">
+                        <h4 class="font-weight-bold">Current Address</h4>
+                        <div class="form-group">
+                            <label for="cur-country">Country</label>
+                            <select formControlName="country" type="text" class="form-control" id="cur-country">
+                                <option *ngFor="let c of countryArr" [ngValue]="c.country">{{c.country}}</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cur-state">State</label>
+                            <input type="text" formControlName="state" class="form-control" id="cur-state">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cur-city">City</label>
+                            <input type="text" formControlName="city" class="form-control" id="cur-city">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cur-zipcode">ZipCode</label>
+                            <input type="text" formControlName="zipcode" class="form-control" id="cur-city">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6" formGroupName="permanent">
+                        <h4 class="font-weight-bold">Permanent Address</h4>
+                        <div class="form-group">
+                            <label for="per-country">Country</label>
+                            <select formControlName="country" id="per-country" type="text" class="form-control">
+                                <option *ngFor="let c of countryArr" [ngValue]="c.country">{{c.country}}</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="per-state">State</label>
+                            <input type="text" class="form-control" formControlName="state" id="per-state">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="per-city">City</label>
+                            <input type="text" formControlName="city" class="form-control" id="per-city">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="per-zipcode">Zipcode</label>
+                            <input type="text" formControlName="zipcode" class="form-control" id="per-zipcode">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="isAddSame">
+                        <input type="checkbox" formControlName="isAddSame" id="isAddSame">Is Address Same</label>
+                </div>
+
+                <div formArrayName="skills">
+                    <h4 class="font-weight-bold">Skills</h4>
+                    <div  class="row" *ngFor="let skill of skillsArr.controls; let i = index">
+                        <div class="col-10">
+                            <div class="form-group">
+                                <input [formControlName]="i" type="text" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-2" *ngIf="i > 0">
+                            <button type="button" mat-raised-button color="warn" (click)="onRemove(i)">delete</button>
+                        </div>
+                    </div>
+                    </div>
+                        <button (click)="addSkill()" type="button" mat-raised-button color="warn" class="mb-4"  [disabled]="skillsArr.length>2 || skillsArr.invalid" *ngIf="skillsArr.length>2">AddSkill</button>  
+              
+                 <button *ngIf="!isInEditMode" mat-raised-button color="primary" class="w-100 mb-4"[disabled]="userForm.invalid" >Add User</button>
+                 <button *ngIf="isInEditMode" mat-raised-button type="button" class="w-100 btn-warning mb-4" (click)="onUpdate()">Update User</button>
+            </form>
+        </div>
+    </div>
+</div>

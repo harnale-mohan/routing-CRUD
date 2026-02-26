@@ -1,0 +1,26 @@
+<div class="d-flex justify-content-end">
+    <button mat-raised-button color="primary" class="m-4" routerLink="addUser">Add User</button>
+
+</div>
+<div class="row" *ngIf="userArr.length > 0; else noUsers;">
+    <div class="col-md-6 offset-md-3 text-center">
+        <ul class="list-group m-4">
+        <h3 class="alert alert-info">Student Lists</h3>
+
+
+            <li *ngFor="let user of userArr; trackBy : trackById" [routerLink]="['/users', user.userId]"
+                class="list-group-item d-flex justify-content-between align-items-center"
+                [ngClass]="user.isActive ? 'text-success' : 'text-danger'">
+
+                <span>Name : {{ user.userName }}</span>
+
+                <span>
+                    {{ user.isActive ? 'Active' : 'Inactive' }}
+                </span>
+            </li>
+        </ul>
+    </div>
+</div>
+<ng-template #noUsers class="alert alert-danger">
+    No Users Data Is Available..
+</ng-template>
