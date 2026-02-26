@@ -3,11 +3,14 @@
     <div class="mat-card">
         <div class="mat-card-content m-4">
             <h4 class="text-center ">{{isInEditMode ? 'Update User' : 'Add User'}}</h4>
-            <form [formGroup]="userForm"
-            (ngSubmit)="onSubmit()">
+            <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
                 <div class="form-group">
                     <label for="userName">User Name</label>
                     <input formControlName="userName" type="text" class="form-control">
+                    <p class="text-danger" *ngIf="userForm.get('userName')?.touched 
+                        && userForm.get('userName')?.hasError('required')">
+                        User Name is required
+                    </p>
                 </div>
 
                 <div class="form-group">
@@ -17,16 +20,31 @@
                         <option value="Admin">Admin</option>
                         <option value="HR">HR</option>
                     </select>
+
+                    <p class="text-danger" *ngIf="userForm.get('userRole')?.touched 
+                        && userForm.get('userRole')?.hasError('required')">
+                        User Role is required
+                    </p>
                 </div>
 
                 <div class="form-group">
                     <label for="profileDescription">Profile Description</label>
                     <textarea formControlName="profileDescription" type="text" class="form-control"></textarea>
+
+                    <p class="text-danger" *ngIf="userForm.get('profileDescription')?.touched 
+                        && userForm.get('profileDescription')?.hasError('required')">
+                        Profile Description is required
+                    </p>
                 </div>
 
                 <div class="form-group">
                     <label for="profileImage">Profile Image</label>
                     <input formControlName="profileImage" type="text" class="form-control">
+
+                    <p class="text-danger" *ngIf="userForm.get('profileImage')?.touched 
+                        && userForm.get('profileImage')?.hasError('required')">
+                        Profile Image is required
+                    </p>
                 </div>
 
                 <div class="form-group">
@@ -38,6 +56,11 @@
                         <option value="4">4</option>
                         <option value="5">5</option>
                     </select>
+
+                    <p class="text-danger" *ngIf="userForm.get('experienceYears')?.touched 
+                        && userForm.get('experienceYears')?.hasError('required')">
+                        Experience Years is required
+                    </p>
                 </div>
 
                 <div class="form-group">
@@ -56,21 +79,41 @@
                             <select formControlName="country" type="text" class="form-control" id="cur-country">
                                 <option *ngFor="let c of countryArr" [ngValue]="c.country">{{c.country}}</option>
                             </select>
+
+                            <p class="text-danger" *ngIf="userForm.get('address.current.country')?.touched 
+                                && userForm.get('address.current.country')?.hasError('required')">
+                                Country is required
+                            </p>
                         </div>
 
                         <div class="form-group">
                             <label for="cur-state">State</label>
                             <input type="text" formControlName="state" class="form-control" id="cur-state">
+
+                            <p class="text-danger" *ngIf="userForm.get('address.current.state')?.touched 
+                                && userForm.get('address.current.state')?.hasError('required')">
+                                state is required
+                            </p>
                         </div>
 
                         <div class="form-group">
                             <label for="cur-city">City</label>
                             <input type="text" formControlName="city" class="form-control" id="cur-city">
+
+                            <p class="text-danger" *ngIf="userForm.get('address.current.city')?.touched 
+                                && userForm.get('address.current.city')?.hasError('required')">
+                                city is required
+                            </p>
                         </div>
 
                         <div class="form-group">
                             <label for="cur-zipcode">ZipCode</label>
                             <input type="text" formControlName="zipcode" class="form-control" id="cur-city">
+
+                            <p class="text-danger" *ngIf="userForm.get('address.current.zipcode')?.touched 
+                                && userForm.get('address.current.zipcode')?.hasError('required')">
+                                zipcode is required
+                            </p>
                         </div>
                     </div>
 
@@ -86,16 +129,31 @@
                         <div class="form-group">
                             <label for="per-state">State</label>
                             <input type="text" class="form-control" formControlName="state" id="per-state">
+
+                            <p class="text-danger" *ngIf="userForm.get('address.permanent.state')?.touched 
+                                && userForm.get('address.permanent.state')?.hasError('required')">
+                                state is required
+                            </p>
                         </div>
 
                         <div class="form-group">
                             <label for="per-city">City</label>
                             <input type="text" formControlName="city" class="form-control" id="per-city">
+
+                            <p class="text-danger" *ngIf="userForm.get('address.permanent.city')?.touched 
+                                && userForm.get('address.permanent.city')?.hasError('required')">
+                                City is required
+                            </p>
                         </div>
 
                         <div class="form-group">
                             <label for="per-zipcode">Zipcode</label>
                             <input type="text" formControlName="zipcode" class="form-control" id="per-zipcode">
+
+                            <p class="text-danger" *ngIf="userForm.get('address.permanent.zipcode')?.touched 
+                                && userForm.get('address.permanent.zipcode')?.hasError('required')">
+                                zipcode is required
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -106,21 +164,31 @@
 
                 <div formArrayName="skills">
                     <h4 class="font-weight-bold">Skills</h4>
-                    <div  class="row" *ngFor="let skill of skillsArr.controls; let i = index">
+                    <div class="row" *ngFor="let skill of skillsArr.controls; let i = index">
                         <div class="col-10">
                             <div class="form-group">
                                 <input [formControlName]="i" type="text" class="form-control">
+
+                                <p class="text-danger" *ngIf="skill.touched && skill.hasError('required')">
+                                    Skill is required
+                                </p>
+
                             </div>
                         </div>
                         <div class="col-2" *ngIf="i > 0">
                             <button type="button" mat-raised-button color="warn" (click)="onRemove(i)">delete</button>
                         </div>
                     </div>
-                    </div>
-                        <button (click)="addSkill()" type="button" mat-raised-button color="warn" class="mb-4" [disabled]="skillsArr.length > 2 || skillsArr.invalid">AddSkill</button>  
-              
-                 <button *ngIf="!isInEditMode" mat-raised-button color="primary" class="w-100 mb-4"[disabled]="userForm.invalid">Add User</button>
-                 <button *ngIf="isInEditMode" mat-raised-button type="button" class="w-100 btn-warning mb-4" (click)="onUpdate()">Update User</button>
+
+
+                </div>
+                <button (click)="addSkill()" type="button" mat-raised-button color="warn" class="mb-4"
+                    [disabled]="skillsArr.length > 2 || skillsArr.invalid">AddSkill</button>
+
+                <button *ngIf="!isInEditMode" mat-raised-button color="primary" class="w-100 mb-4"
+                    [disabled]="userForm.invalid">Add User</button>
+                <button *ngIf="isInEditMode" mat-raised-button type="button" class="w-100 btn-warning mb-4"
+                    (click)="onUpdate()">Update User</button>
             </form>
         </div>
     </div>
